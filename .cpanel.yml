@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export PUBLIC=/home/USER/public_html
+    - export NODEAPP=/home/USER/nodeapp
+    - /bin/mkdir -p $PUBLIC
+    - /bin/mkdir -p $NODEAPP
+    # Copy static site without deleting existing uploads
+    - /bin/rsync -av --exclude ".git" --exclude ".cpanel.yml" ./public/ $PUBLIC/
+    # Copy Node app (safe to delete since it's repo-managed)
+    - /bin/rsync -av --delete ./server/ $NODEAPP/
